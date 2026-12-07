@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elixzz</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;600&family=Playfair+Display:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#000; --ink:#ffffff; --muted:#f0d4d6;
+  --kick:#1e7a0c; --kick-ink:#ffffff;
+  --twitch:#5a1fb3; --twitch-ink:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#000 linear-gradient(180deg,#8f0a14 calc(35% + 4cm),#4a060c calc(50% + 4cm),#000 calc(65% + 4cm)) no-repeat;color:var(--ink);font-family:"Figtree",system-ui,sans-serif;font-size:1.0625rem;line-height:1.55;min-height:100vh}
+main{max-width:68rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+h1{font-family:"Unbounded",system-ui,sans-serif;font-weight:800;font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.1;margin:0 0 .5rem;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 2rem;max-width:40ch}
+.channels{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:760px){.channels{grid-template-columns:1fr 1fr;gap:1.25rem}}
+.channel{display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;min-height:18rem;padding:1.75rem;border-radius:1.5rem;text-decoration:none;transition:transform .15s ease}
+.channel:hover{transform:translateY(-3px)}
+.channel:focus-visible,.back:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.channel.kick,.channel.twitch{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--ink)}
+.channel.kick:hover,.channel.twitch:hover{background:rgba(255,255,255,.16)}
+.platform{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:.9rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.handle{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(1.9rem,6vw,3rem);line-height:1;word-break:break-word;margin:0}
+.cta{align-self:flex-start;font-family:"Playfair Display",Georgia,serif;font-weight:600;padding:.7rem 1.2rem;border-radius:999px;border:2px solid currentColor}
+.kick .cta,.twitch .cta{background:transparent;color:var(--ink);border-color:rgba(255,255,255,.45)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;margin-bottom:2rem}
+.top .lead{margin:0}
+.profile{display:flex;align-items:center;gap:.85rem;min-width:0;max-width:100%;padding:.7rem 1.1rem .7rem .7rem;border-radius:1.25rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.avatar{flex:none;width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover;background:var(--kick);color:var(--kick-ink);display:grid;place-items:center;font-family:"Unbounded",system-ui,sans-serif;font-weight:800;font-size:1.5rem}
+.profile .name{margin:0;font-weight:600;line-height:1.2}
+.profile .role{margin:0;font-size:.85rem;color:var(--muted)}
+.mail{display:block;margin-top:.2rem;color:var(--ink);font-size:.9rem;font-weight:600;overflow-wrap:anywhere}
+.mail:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:640px){.top{flex-direction:column-reverse;align-items:stretch}.profile{align-self:flex-end}}.layout{display:grid;gap:1.5rem;grid-template-columns:1fr}
+@media (min-width:760px){.layout{grid-template-columns:13rem 1fr;gap:2rem}}
+.menu{display:flex;flex-direction:column;gap:.5rem;align-self:start}
+.menu a{padding:.85rem 1.1rem;border-radius:1rem;color:var(--ink);text-decoration:none;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.menu a:hover{background:rgba(255,255,255,.16)}
+.menu a.active{background:var(--ink);color:#1a0306;border-color:var(--ink)}
+.menu a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.view[hidden]{display:none}
+.social h2{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.8rem;margin:0 0 .5rem}
+.social p{color:var(--muted);margin:0}
+.socials{display:grid;gap:.75rem;margin-top:1.25rem}
+.social-link{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.25rem;border-radius:1.25rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--ink);text-decoration:none;transition:background .15s ease}
+.social-link:hover{background:rgba(255,255,255,.16)}
+.social-link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.social-link strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;font-weight:700}
+.social-link small{color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
+.social-link .arrow{font-size:1.4rem;flex:none}
+.clips-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));margin-top:1.25rem}
+.clip{margin:0;padding:.6rem;border-radius:1.25rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.clip video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:.8rem}
+.clip-del,.upload-btn{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer}
+.clip-del{margin-top:.6rem;width:100%}
+.clip-del:hover,.upload-btn:hover{background:rgba(255,255,255,.16)}
+.clip-del:focus-visible,.upload-btn:focus-visible,.clip video:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.upload-box{margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.upload-box input[type=file]{display:none}
+.upload-box[hidden]{display:none}
+#clip-msg{min-height:1.4em}
+.send-btn{display:inline-block;text-decoration:none}
+.hint{margin-top:.75rem!important;font-size:.9rem}
+.more{margin-top:2.5rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.channel{transition:none}.channel:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>Elixzz</h1>
+      <p class="lead">Elegí dónde verme: hago directos en Kick y en Twitch.</p>
+    </div>
+    <aside class="profile" aria-label="Perfil y contacto">
+      <div class="avatar" role="img" aria-label="Foto de perfil de Elixzz">E</div>
+      <div>
+        <p class="name">Elixzz</p>
+        <p class="role">Contacto</p>
+        <a class="mail" href="mailto:eliseosanchez0202@gmail.com">eliseosanchez0202@gmail.com</a>
+      </div>
+    </aside>
+  </header>
+
+  <div class="layout">
+    <nav class="menu" aria-label="Menú">
+      <a href="#stream" class="active" aria-current="page">Stream</a>
+      <a href="#redes">Redes</a>
+      <a href="#clips">Clips</a>
+      <a href="#mandar">Mandar clip</a>
+    </nav>
+    <div class="views">
+  <section class="social view" id="stream" aria-label="Stream">
+    <h2>Stream</h2>
+    <div class="socials">
+      <a class="social-link" href="https://kick.com/elii-zzz" target="_blank" rel="noopener">
+        <span><strong>Kick</strong><small>elii-zzz</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="social-link" href="https://www.twitch.tv/pan_epico11" target="_blank" rel="noopener">
+        <span><strong>Twitch</strong><small>pan_epico11</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="social view" id="redes" aria-label="Redes" hidden>
+    <h2>Redes</h2>
+    <div class="socials">
+      <a class="social-link" href="https://www.tiktok.com/@elixzz_07" target="_blank" rel="noopener">
+        <span><strong>TikTok</strong><small>@elixzz_07</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="social-link" href="https://x.com/Eliii123__" target="_blank" rel="noopener">
+        <span><strong>X</strong><small>@Eliii123__</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="social-link" href="https://www.instagram.com/elixzz_07?bqrl=YzEwZnFsMjdmbjNl" target="_blank" rel="noopener">
+        <span><strong>Instagram</strong><small>@elixzz_07</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <section class="social view" id="mandar" aria-label="Mandar clip" hidden>
+    <h2>Mandar clip</h2>
+    <p>Mandame tu clip por correo (máximo 30 segundos) y yo lo subo a la página. Tardo entre 10 y 20 minutos.</p>
+    <div class="upload-box">
+      <a class="upload-btn send-btn" href="mailto:eliseosanchez0202@gmail.com?subject=Clip%20para%20Elixzz&body=Hola%2C%20te%20mando%20mi%20clip%20(m%C3%A1x.%2030%20segundos).%20Mi%20nombre%20o%20usuario%3A%20">Enviar clip por correo</a>
+    </div>
+    <p class="hint">Se abre tu app de correo: adjuntá el video antes de enviar.</p>
+  </section>
+  <section class="social view" id="clips" aria-label="Clips" hidden>
+    <h2>Clips</h2>
+    <div class="upload-box" id="clips-upload" hidden>
+      <label class="upload-btn" for="clip-file" tabindex="0" id="clip-label">Subir clip (máx. 30 segundos)</label>
+      <input type="file" id="clip-file" accept="video/*">
+    </div>
+    <p id="clip-msg" role="status"></p>
+    <p id="clips-empty">Todavía no hay clips.</p>
+    <div class="clips-grid" id="clips-grid"></div>
+  </section>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var views=document.querySelectorAll('.view'), links=document.querySelectorAll('.menu a');
+    function show(){
+      var id=(location.hash||'#stream').slice(1);
+      if(id!=='redes'&&id!=='clips'&&id!=='mandar') id='stream';
+      views.forEach(function(v){v.hidden=(v.id!==id);});
+      links.forEach(function(a){
+        var on=a.getAttribute('href')==='#'+id;
+        a.classList.toggle('active',on);
+        if(on){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}
+      });
+    }
+    links.forEach(function(a){
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        history.replaceState(null,'',a.getAttribute('href'));
+        show();
+      });
+    });
+    window.addEventListener('hashchange',show);
+    show();
+  })();
+  </script>
+  <script>
+  (function(){
+    var MAX=30, MAXBYTES=20*1024*1024;
+    var grid=document.getElementById('clips-grid'), empty=document.getElementById('clips-empty');
+    var box=document.getElementById('clips-upload'), input=document.getElementById('clip-file');
+    var label=document.getElementById('clip-label'), msg=document.getElementById('clip-msg');
+    var db=null, assets=null;
+    function say(t){msg.textContent=t||'';}
+    function render(docs){
+      grid.textContent='';
+      var shown=0;
+      docs.forEach(function(d){
+        var data=d.data()||{};
+        if(typeof data.asset!=='string'||!/^[0-9a-f]{32}$/.test(data.asset)) return;
+        shown++;
+        var fig=document.createElement('figure'); fig.className='clip';
+        var v=document.createElement('video');
+        v.controls=true; v.preload='metadata'; v.setAttribute('playsinline','');
+        v.src='/_blob/'+data.asset;
+        fig.appendChild(v);
+        if(assets){
+          var b=document.createElement('button'); b.type='button'; b.className='clip-del'; b.textContent='Eliminar';
+          b.addEventListener('click',function(){
+            if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='Tocá de nuevo para confirmar'; return; }
+            removeClip(d.id,data.asset);
+          });
+          fig.appendChild(b);
+        }
+        grid.appendChild(fig);
+      });
+      empty.hidden=shown>0;
+    }
+    async function removeClip(id,assetId){
+      try{
+        await db.collection('clips').doc(id).delete();
+        try{ await assets.delete(assetId); }catch(e){}
+        say('Clip eliminado.');
+      }catch(e){ say('No se pudo eliminar el clip.'); }
+    }
+    function duration(file){
+      return new Promise(function(resolve,reject){
+        var url=URL.createObjectURL(file), v=document.createElement('video');
+        v.preload='metadata';
+        v.onloadedmetadata=function(){ URL.revokeObjectURL(url); resolve(v.duration); };
+        v.onerror=function(){ URL.revokeObjectURL(url); reject(new Error('no-leer')); };
+        v.src=url;
+      });
+    }
+    async function onFile(){
+      var file=input.files&&input.files[0];
+      input.value='';
+      if(!file) return;
+      if(file.type.indexOf('video/')!==0){ say('El archivo tiene que ser un video.'); return; }
+      if(file.size>MAXBYTES){ say('El video pesa más de 20 MB. Probá con uno más liviano.'); return; }
+      say('Revisando el video…');
+      var d;
+      try{ d=await duration(file); }catch(e){ say('No pude leer ese video. Probá con otro formato (MP4).'); return; }
+      if(!isFinite(d)||d>MAX+0.5){ say('El clip dura '+Math.round(d)+' segundos. El máximo es 30.'); return; }
+      say('Subiendo…');
+      try{
+        var res=await assets.upload(file);
+        await db.collection('clips').add({asset:res.id,created:Date.now()});
+        say('Clip subido.');
+      }catch(e){ say('No se pudo subir el clip. Probá de nuevo.'); }
+    }
+    async function init(){
+      var c=window.claude;
+      if(!c||!c.use){ return; }
+      try{ db=await c.use('db'); assets=await c.use('assets'); }catch(e){}
+      if(!db){ empty.textContent='Los clips no están disponibles en este momento.'; return; }
+      if(assets){
+        box.hidden=false;
+        input.addEventListener('change',onFile);
+        label.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); input.click(); } });
+      }
+      db.collection('clips').orderBy('created','desc').onSnapshot(function(s){ render(s.docs); },function(){ empty.textContent='No se pudieron cargar los clips.'; });
+    }
+    init();
+  })();
+  </script>
+  <!-- Nuevas secciones (horarios, redes, clips, etc.) se agregan debajo -->
+</main>
+</body>
+</html>
